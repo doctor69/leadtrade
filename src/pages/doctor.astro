@@ -196,11 +196,12 @@ const jsonLd = {
                 line-height: 1.5;
                 color: var(--ink);
                 background: linear-gradient(180deg,
-                    #e0f2fe 0%,
-                    #bae6fd 18%,
-                    #93c5fd 42%,
-                    #60a5fa 68%,
-                    #3b82f6 100%
+                    #f8fdff 0%,
+                    #eaf8ff 14%,
+                    #cceeff 32%,
+                    #90d8f4 56%,
+                    #55bde8 76%,
+                    #2eaad8 100%
                 );
                 background-attachment: fixed;
                 min-height: 100vh;
@@ -221,19 +222,19 @@ const jsonLd = {
             }
             .n-sun {
                 position: absolute;
-                top: 28px; right: 90px;
-                width: 72px; height: 72px;
+                top: 26px; right: 100px;
+                width: 96px; height: 96px;
                 border-radius: 50%;
-                background: radial-gradient(circle, #fff9c4 0%, #fde68a 35%, #fbbf24 65%, transparent 80%);
+                background: radial-gradient(circle, #fffff8 0%, #fffde7 15%, #fff9c4 32%, #ffe57a 55%, rgba(255,210,0,0) 80%);
                 box-shadow:
-                    0 0 0 14px rgba(251,191,36,0.14),
-                    0 0 0 28px rgba(251,191,36,0.07),
-                    0 0 60px 20px rgba(251,191,36,0.3);
+                    0 0 0 20px rgba(255,235,59,0.18),
+                    0 0 0 42px rgba(255,220,0,0.09),
+                    0 0 100px 40px rgba(251,180,0,0.38);
                 animation: sun-pulse 5s ease-in-out infinite;
             }
             @keyframes sun-pulse {
-                0%,100% { box-shadow: 0 0 0 14px rgba(251,191,36,0.14), 0 0 0 28px rgba(251,191,36,0.07), 0 0 60px 20px rgba(251,191,36,0.3); }
-                50%      { box-shadow: 0 0 0 20px rgba(251,191,36,0.18), 0 0 0 42px rgba(251,191,36,0.09), 0 0 90px 30px rgba(251,191,36,0.4); }
+                0%,100% { box-shadow: 0 0 0 20px rgba(255,235,59,0.18), 0 0 0 42px rgba(255,220,0,0.09), 0 0 100px 40px rgba(251,180,0,0.38); }
+                50%      { box-shadow: 0 0 0 28px rgba(255,235,59,0.22), 0 0 0 58px rgba(255,220,0,0.11), 0 0 130px 55px rgba(251,180,0,0.46); }
             }
             .n-cloud {
                 position: absolute;
@@ -280,6 +281,105 @@ const jsonLd = {
             .n-bird.b2 { top: 100px; left: -50px; animation-duration: 35s; animation-delay: -18s; transform: scale(0.7); opacity: 0.6; }
             .n-bird.b3 { top: 68px;  left: -20px; animation-duration: 42s; animation-delay: -32s; transform: scale(0.85); opacity: 0.5; }
             @keyframes bird-fly { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 100px)); } }
+
+            /* ── River band in nature-scene ─────────────────── */
+            .n-river-band {
+                position: absolute;
+                left: 0; right: 0;
+                top: 65%;
+                height: 62px;
+                background: linear-gradient(180deg,
+                    #60d4f7 0%,
+                    #22aadd 40%,
+                    #0284c7 100%
+                );
+                overflow: visible;
+            }
+            /* wavy top edge using radial overlapping bumps */
+            .n-river-band::before {
+                content: '';
+                position: absolute;
+                top: -16px; left: -1%;
+                width: 102%;
+                height: 32px;
+                background:
+                    radial-gradient(ellipse 20% 100% at 10%  100%, #60d4f7 55%, transparent 70%),
+                    radial-gradient(ellipse 20% 100% at 30%  100%, #60d4f7 55%, transparent 70%),
+                    radial-gradient(ellipse 20% 100% at 50%  100%, #7de6ff 55%, transparent 70%),
+                    radial-gradient(ellipse 20% 100% at 70%  100%, #60d4f7 55%, transparent 70%),
+                    radial-gradient(ellipse 20% 100% at 90%  100%, #60d4f7 55%, transparent 70%);
+            }
+            /* shimmer lines on river surface */
+            .n-river-band::after {
+                content: '';
+                position: absolute;
+                top: 14px; left: 0; right: 0;
+                height: 3px;
+                background: repeating-linear-gradient(90deg,
+                    rgba(255,255,255,0.45) 0px, rgba(255,255,255,0.45) 18px,
+                    transparent 18px, transparent 36px
+                );
+                animation: river-band-shimmer 4s linear infinite;
+            }
+            @keyframes river-band-shimmer {
+                0%   { transform: translateX(0); }
+                100% { transform: translateX(36px); }
+            }
+
+            /* ── Green ground / hills ───────────────────────── */
+            .n-ground {
+                position: absolute;
+                bottom: 0; left: 0; right: 0;
+                height: 32%;
+                background: linear-gradient(180deg,
+                    #4ade80 0%,
+                    #22c55e 38%,
+                    #15803d 70%,
+                    #14532d 100%
+                );
+                border-radius: 55% 70% 0 0 / 20% 24% 0 0;
+            }
+            .n-ground::before {
+                content: '';
+                position: absolute;
+                bottom: 0; right: -4%;
+                width: 56%;
+                height: 85%;
+                background: linear-gradient(170deg, #4ade80 0%, #16a34a 100%);
+                border-radius: 70% 50% 0 0 / 32% 22% 0 0;
+            }
+
+            /* ── Little trees on the ground ─────────────────── */
+            .n-tree {
+                position: absolute;
+                bottom: 30%;
+                width: 0; height: 0;
+            }
+            .n-tree::before {
+                content: '';
+                position: absolute;
+                bottom: 0; left: -4px;
+                width: 8px; height: 22px;
+                background: #92400e;
+                border-radius: 2px;
+            }
+            .n-tree::after {
+                content: '';
+                position: absolute;
+                bottom: 18px; left: -20px;
+                width: 40px; height: 40px;
+                background: radial-gradient(circle, #22c55e 0%, #15803d 55%, #14532d 100%);
+                border-radius: 50%;
+            }
+            .n-tree.tall::after   { width: 50px; height: 50px; left: -25px; bottom: 20px; }
+            .n-tree.small::after  { width: 30px; height: 30px; left: -15px; bottom: 16px; }
+            .n-tree.small::before { width: 6px; height: 16px; left: -3px; }
+            .n-tree.t1 { left:  7%; }
+            .n-tree.t2 { left: 14%; }
+            .n-tree.t3 { left: 20%; }
+            .n-tree.t4 { left: 76%; }
+            .n-tree.t5 { left: 83%; }
+            .n-tree.t6 { left: 91%; }
 
             /* Meadow flowers */
             .nature-meadow {
@@ -375,9 +475,9 @@ const jsonLd = {
             .resume-header {
                 position: relative;
                 background:
-                    radial-gradient(ellipse 55% 130% at 90% 50%, rgba(251,191,36,0.22) 0%, transparent 55%),
-                    radial-gradient(ellipse 40% 80% at 10% 50%, rgba(56,189,248,0.2) 0%, transparent 60%),
-                    linear-gradient(135deg, #0c3a5c 0%, #0a2f4e 45%, #0c3a5c 100%);
+                    radial-gradient(ellipse 60% 150% at 95% 50%, rgba(255,220,80,0.32) 0%, transparent 55%),
+                    radial-gradient(ellipse 40% 80% at 5% 50%, rgba(96,212,247,0.28) 0%, transparent 60%),
+                    linear-gradient(135deg, #0369a1 0%, #0284c7 45%, #0369a1 100%);
                 padding: 34px 38px 30px;
                 display: flex;
                 align-items: center;
@@ -531,17 +631,17 @@ const jsonLd = {
             /* ── Sidebar ────────────────────────────────────── */
             .sidebar {
                 background: linear-gradient(180deg,
-                    #083258 0%,
-                    #062a4a 35%,
-                    #051f38 70%,
-                    #041628 100%
+                    #145a2e 0%,
+                    #0e4423 38%,
+                    #093018 68%,
+                    #061f10 100%
                 );
                 padding: 26px 20px 30px;
-                color: rgba(255,255,255,0.82);
+                color: rgba(255,255,255,0.84);
                 position: relative;
                 overflow: hidden;
             }
-            /* Subtle water shimmer on sidebar */
+            /* Subtle leaf-light dappling on sidebar */
             .sidebar::after {
                 content: '';
                 position: absolute;
@@ -549,9 +649,9 @@ const jsonLd = {
                 background: repeating-linear-gradient(
                     0deg,
                     transparent,
-                    transparent 32px,
-                    rgba(56,189,248,0.03) 32px,
-                    rgba(56,189,248,0.03) 33px
+                    transparent 28px,
+                    rgba(74,222,128,0.04) 28px,
+                    rgba(74,222,128,0.04) 29px
                 );
                 pointer-events: none;
             }
@@ -563,10 +663,10 @@ const jsonLd = {
                 font-weight: 700;
                 letter-spacing: 1.9pt;
                 text-transform: uppercase;
-                color: #60a5fa;
+                color: #6ee7a0;
                 margin-bottom: 12px;
                 padding-bottom: 7px;
-                border-bottom: 1px solid rgba(255,255,255,0.09);
+                border-bottom: 1px solid rgba(110,231,160,0.18);
             }
 
             .skill-group { margin-bottom: 11px; }
@@ -1060,13 +1160,21 @@ const jsonLd = {
             <button class="tool-btn" type="button" id="printBtn">🖨 Print / PDF</button>
         </nav>
 
-        <!-- Nature scene: sky, sun, clouds, birds -->
+        <!-- Nature scene: sky, sun, clouds, river, ground, trees, birds -->
         <div class="nature-scene" aria-hidden="true">
             <div class="n-sun"></div>
             <div class="n-cloud c1"></div>
             <div class="n-cloud c2"></div>
             <div class="n-cloud c3"></div>
             <div class="n-cloud c4"></div>
+            <div class="n-river-band"></div>
+            <div class="n-ground"></div>
+            <div class="n-tree t1 tall"></div>
+            <div class="n-tree t2 small"></div>
+            <div class="n-tree t3"></div>
+            <div class="n-tree t4"></div>
+            <div class="n-tree t5 small"></div>
+            <div class="n-tree t6 tall"></div>
             <div class="n-bird b1"></div>
             <div class="n-bird b2"></div>
             <div class="n-bird b3"></div>
