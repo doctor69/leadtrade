@@ -1,0 +1,13 @@
+---
+// Interactive version of the résumé at /doctor. The page is a self-contained
+// copy of the predix homepage; it loads nothing from predix.vip, so it works on
+// networks where that domain is blocked.
+export const prerender = true;
+
+import page from '../../interactive-resume/index.html?raw';
+
+// Astro writes its own doctype.
+const html = page.replace(/^<!doctype html>\s*/i, '');
+---
+
+<Fragment set:html={html} />
