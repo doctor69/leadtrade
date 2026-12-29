@@ -62,7 +62,20 @@ export interface Certification {
 export interface Metric {
   value: string;
   label: string;
+  /** Marks the experience figure, which the page also refreshes in the browser. */
+  isYears?: boolean;
 }
+
+/** First month of professional work. Every "years of experience" figure is counted from here. */
+export const CAREER_START = { year: 2017, month: 11 } as const;
+
+/** Whole years completed since CAREER_START. */
+export function yearsOfExperience(now: Date = new Date()): number {
+  const beforeAnniversary = now.getMonth() + 1 < CAREER_START.month;
+  return now.getFullYear() - CAREER_START.year - (beforeAnniversary ? 1 : 0);
+}
+
+const yearsLabel = `${yearsOfExperience()}+`;
 
 export const profile = {
   name: 'Saket Sharma',
@@ -77,7 +90,7 @@ export const profile = {
     'Staff Software Engineer',
   ],
   specialty: 'Java · Spring Boot · Microservices · React · AWS',
-  yearsExperience: '8+',
+  yearsExperience: yearsLabel,
   location: 'United States',
   locationCountry: 'US',
   email: 'saket87@live.com',
@@ -97,14 +110,14 @@ export const contactChannels: ContactChannel[] = [
 
 /** Headline numbers. Each one is restated inside an experience bullet so it survives parsing. */
 export const metrics: Metric[] = [
-  { value: '8+', label: 'Years Engineering' },
+  { value: yearsLabel, label: 'Years Engineering', isYears: true },
   { value: '2M+', label: 'Daily Transactions' },
   { value: '99.95%', label: 'Production Uptime' },
   { value: '50+', label: 'APIs Delivered' },
 ];
 
 export const summary: string[] = [
-  'Senior Full Stack Software Engineer with <strong>8+ years</strong> building and scaling enterprise-grade distributed systems in payments and financial services, using <strong>Java (8–21), Spring Boot, microservices, React, TypeScript, and AWS</strong>.',
+  'Senior Full Stack Software Engineer with <strong><span data-years>' + yearsLabel + '</span> years</strong> building and scaling enterprise-grade distributed systems in payments and financial services, using <strong>Java (8–21), Spring Boot, microservices, React, TypeScript, and AWS</strong>.',
   'Designed and shipped <strong>50+ production REST and GraphQL APIs</strong> serving <strong>2M+ transactions per day</strong> at <strong>99.95% uptime</strong> with sub-100ms response times.',
   'Led <strong>monolith-to-microservices modernization</strong> with Docker, Kubernetes, and AWS ECS — cutting infrastructure cost <strong>35%</strong> and deployment time from 4 hours to 15 minutes.',
   'Deep expertise in <strong>event-driven architecture</strong> with Apache Kafka, RabbitMQ, and JMS, processing <strong>500K+ events/hour</strong> with exactly-once semantics and dead-letter recovery.',

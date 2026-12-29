@@ -10,6 +10,7 @@
 export const prerender = true;
 
 import {
+  CAREER_START,
   achievements,
   certifications,
   contactChannels,
@@ -1127,6 +1128,7 @@ const jsonLd = {
 
     <body>
         <nav class="toolbar" aria-label="Resume actions">
+            <a class="tool-btn" href="/doctor/interactive" title="Explore the interactive version">✿ Interactive</a>
             <a
                 class="tool-btn secondary"
                 href="/doctor/resume.txt"
@@ -1195,14 +1197,14 @@ const jsonLd = {
                         <span class="header-nickname">— &ldquo;{profile.nickname.toUpperCase()}&rdquo;</span>
                     </h1>
                     <p class="header-title" itemprop="jobTitle">
-                        {profile.headline} · {profile.yearsExperience} Years
+                        {profile.headline} · <span data-years>{profile.yearsExperience}</span> Years
                     </p>
                     <p class="header-specialty">{profile.specialty}</p>
 
                     <div class="metric-strip">
                         {metrics.map((metric) => (
                             <span class="metric">
-                                <span class="metric-value">{metric.value}</span>
+                                <span class="metric-value" data-years={metric.isYears}>{metric.value}</span>
                                 <span class="metric-label">{metric.label}</span>
                             </span>
                         ))}
@@ -1389,7 +1391,7 @@ const jsonLd = {
                         <dd>{profile.headline}, {experience[0].company}</dd>
 
                         <dt>Years of experience</dt>
-                        <dd>{profile.yearsExperience} years, professional software engineering</dd>
+                        <dd><span data-years>{profile.yearsExperience}</span> years, professional software engineering</dd>
 
                         <dt>Open to roles</dt>
                         <dd>{profile.targetTitles.join(' · ')}</dd>
@@ -1437,6 +1439,12 @@ const jsonLd = {
             </details>
         </article>
 
+        <!-- Keeps the experience figure current between site builds. -->
+        <script is:inline define:vars={{ CAREER_START }}>
+            var now = new Date();
+            var years = now.getFullYear() - CAREER_START.year - (now.getMonth() + 1 < CAREER_START.month ? 1 : 0);
+            document.querySelectorAll('[data-years]').forEach(function (el) { el.textContent = years + '+'; });
+        </script>
         <script is:inline>
             document.addEventListener('DOMContentLoaded', function () {
                 var printBtn = document.getElementById('printBtn');
