@@ -791,8 +791,12 @@ const jsonLd = {
                 margin-bottom: 7px;
             }
 
+            /* Sits in the empty bottom right corner; the last bullet keeps clear of it. */
+            .job { position: relative; }
+            .job-logo { position: absolute; right: 0; bottom: 8px; height: 20px; width: auto; }
+            .job:last-child .job-logo { bottom: 0; }
             .job-logo[src*="state-street"] { height: 42px; }
-            .job-logo { height: 20px; width: auto; vertical-align: middle; margin-right: 10px; }
+            .job:has(.job-logo) .job-bullets li:last-child { padding-right: 68px; }
             .ai-group { margin: 12px 0 6px; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
             .job-bullets, .project-bullets { list-style: none; }
             .job-bullets li, .project-bullets li {
@@ -1038,8 +1042,9 @@ const jsonLd = {
                 .summary-list li { font-size: 8.4pt; }
                 .job-bullets li, .project-bullets li { font-size: 8.2pt; }
                 .job-scope { font-size: 8.3pt; }
-                .job-logo { height: 11pt; margin-right: 5pt; }
+                .job-logo { height: 11pt; bottom: 6px; }
                 .job-logo[src*="state-street"] { height: 24pt; }
+                .job:has(.job-logo) .job-bullets li:last-child { padding-right: 38pt; }
                 .ai-group { font-size: 8.4pt; margin: 5px 0 2px; }
                 .achievement-item { font-size: 8.1pt; }
                 .competency { font-size: 8pt; }
@@ -1274,7 +1279,7 @@ const jsonLd = {
                         {experience.map((job) => (
                             <div class="job">
                                 <div class="job-top">
-                                    <h3 class="job-company">{job.logo && <img class="job-logo" src={job.logo} alt="" />}{job.company}</h3>
+                                    <h3 class="job-company">{job.company}</h3>
                                     <span class="job-location">{job.location}</span>
                                 </div>
                                 <div class="job-sub">
@@ -1291,6 +1296,7 @@ const jsonLd = {
                                 <ul class="job-bullets">
                                     {job.bullets.map((bullet) => <li set:html={bullet} />)}
                                 </ul>
+                                {job.logo && <img class="job-logo" src={job.logo} alt="" />}
                             </div>
                         ))}
                     </section>
