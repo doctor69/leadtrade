@@ -127,7 +127,11 @@ body.reading .hint{opacity:0}
 .job:nth-child(3)::before{background:#7B6BB0}
 .job .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 20px}
 .job h3{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,3vw,2.2rem);margin:0;line-height:1.15}
-.job .co-logo{height:28px;width:auto;vertical-align:middle;margin-right:14px}
+/* logos sit in the empty space under each job, bottom right */
+.job .co-logo{position:absolute;right:0;bottom:42px;height:28px;width:auto}
+.job .co-logo[src*="state-street"]{height:54px} /* stacked ship mark needs the height to stay readable */
+.job:last-child .co-logo{bottom:-26px}
+.job details[open] li:last-child::after{content:"";display:inline-block;width:92px} /* keeps the last line clear of the logo */
 .job .when{color:var(--ink-soft);font-size:.98rem;white-space:nowrap}
 .job .role{margin:.2em 0 .6em;color:var(--pond-deep);font-weight:700}
 .job .gist{margin:0 0 .8em;color:var(--ink)}
@@ -534,7 +538,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 /* ---------- render content ---------- */
 $('#stats').innerHTML = PROFILE.stats.map(([n,l])=>`<div><dt>${n}</dt><dd>${l}</dd></div>`).join('');
 $('#aiList').innerHTML = PROFILE.ai.map(g=>`<h3>${g.label}</h3><ul>${g.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
-$('#timeline').innerHTML = PROFILE.jobs.map(j=>`<li class="job"><div class="top"><h3>${j.logo?`<img class="co-logo" src="${j.logo}" alt="">`:''}${j.co}</h3><span class="when">${j.when} · ${j.where}</span></div><p class="role">${j.role}</p><p class="gist">${j.gist}</p><ul>${j.top.map(x=>`<li>${x}</li>`).join('')}</ul>${j.more.length?`<details><summary>${j.more.length} more highlights</summary><ul>${j.more.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}</li>`).join('');
+$('#timeline').innerHTML = PROFILE.jobs.map(j=>`<li class="job"><div class="top"><h3>${j.co}</h3><span class="when">${j.when} · ${j.where}</span></div><p class="role">${j.role}</p><p class="gist">${j.gist}</p><ul>${j.top.map(x=>`<li>${x}</li>`).join('')}</ul>${j.more.length?`<details><summary>${j.more.length} more highlights</summary><ul>${j.more.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}${j.logo?`<img class="co-logo" src="${j.logo}" alt="">`:''}</li>`).join('');
 $('#toolshed').innerHTML = PROFILE.toolshed.map(([h,t])=>`<div><h4>${h}</h4><p>${t}</p></div>`).join('');
 $('#creds').innerHTML = PROFILE.creds.map(([h,t])=>`<div><h4>${h}</h4><p>${t}</p></div>`).join('');
 $('#openTo').textContent = PROFILE.openTo;
