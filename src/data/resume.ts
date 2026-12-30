@@ -218,7 +218,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: 'AI & Modern Stack',
-    items: ['Anthropic Claude API', 'LLM Prompt Engineering', 'Retrieval-Augmented Generation', 'Supabase', 'Alpaca Markets API'],
+    items: ['Anthropic Claude API', 'Claude Code', 'GitHub Copilot CLI', 'LLM Prompt Engineering', 'Retrieval-Augmented Generation', 'Supabase', 'Alpaca Markets API'],
   },
   {
     label: 'Testing & Quality',
@@ -234,6 +234,34 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+/** AI work, shown directly before the job history. */
+export const aiExperience: { intro: string; groups: { label: string; bullets: string[] }[] } = {
+  intro: 'AI is part of how I work: on the job at Mastercard, and with Claude on my own projects.',
+  groups: [
+    {
+      label: 'At Mastercard',
+      bullets: [
+        'Authored <strong>AI agent skills, prompts, and context packs</strong> for the team, including spec-driven sprint planning artifacts and a GitHub Copilot CLI demo.',
+        'Packaged the Java 8 to 17 and 21 upgrade process as a <strong>reusable GitHub Copilot migration skill</strong>, contributed to an internal engineering skills repository.',
+        'Wired an <strong>AI chatbot</strong> service and UI to <strong>Databricks</strong> with SAML authentication.',
+      ],
+    },
+    {
+      label: 'With Claude, on my own projects',
+      bullets: [
+        'Built features on the <strong>Anthropic Claude API</strong>: resume and cover-letter tailoring in JobHunt.ai, screenwriting in Cinecraft, and prediction-market question generation with structured JSON output in Predix.',
+        'Use <strong>Claude Code</strong> on LeadTrade and Predix for design and code changes, browser checks, and pull requests.',
+      ],
+    },
+    {
+      label: 'At Visa',
+      bullets: [
+        'Used an early version of <strong>ChatGPT</strong> for help with some database queries in Spring Data JPA.',
+      ],
+    },
+  ],
+};
+
 export const experience: Experience[] = [
   {
     company: 'Mastercard',
@@ -246,7 +274,7 @@ export const experience: Experience[] = [
       'Engineer on Mastercard’s issuer and acquirer insights products, delivering near-real-time authorization analytics, threshold alerts, fraud early-detection, and transaction-investigation tools to card issuers and acquirers worldwide.',
     bullets: [
       'Led the <strong>Bitbucket → GitHub and on-prem Jenkins → enterprise CI/CD platform migration</strong> for <strong>29+ services, batch jobs, and UIs</strong>, rebuilding pipelines while keeping existing deployments unaffected.',
-      'Upgraded services and batch jobs from <strong>Java 8 to Java 17 and Java 21</strong>, then packaged the process as a reusable GitHub Copilot migration skill.',
+      'Upgraded services and batch jobs from <strong>Java 8 to Java 17 and Java 21</strong>, and migrated acquirer APIs, UI, and a shared common service from a legacy multi-tenant platform to dedicated product infrastructure.',
       'Delivered <strong>Free vs. Premium entitlements</strong> for acquirers across five services and built issuer <strong>Custom Alerts APIs</strong> with threshold endpoints and default email-notification preferences.',
       'Consolidated <strong>data-warehouse schema handling across 21 Spring Boot projects</strong> behind a shared utility, removing hard-coded schema references and simplifying environment promotion.',
       'Migrated a <strong>transaction-investigation backend from .NET Core to Spring Boot 4 / Java 21</strong> while keeping the Angular front end compatible.',

@@ -13,6 +13,7 @@ import {
   coreCompetencies,
   education,
   experience,
+  aiExperience,
   metrics,
   profile,
   projects,
@@ -62,6 +63,13 @@ function buildResume(): string {
 
   out.push(heading('Technical Skills'));
   out.push(skillGroups.map((group) => `${group.label}: ${group.items.join(', ')}`).join('\n'));
+
+  out.push(heading('AI Experience'));
+  out.push(aiExperience.intro);
+  for (const group of aiExperience.groups) {
+    out.push(`\n${group.label}`);
+    out.push(bullets(group.bullets));
+  }
 
   out.push(heading('Professional Experience'));
   out.push(

@@ -136,6 +136,10 @@ body.reading .hint{opacity:0}
 .job summary{cursor:pointer;color:var(--pond-deep);font-weight:700;font-size:.95rem;list-style:none;margin-top:.6em}
 .job summary::-webkit-details-marker{display:none}
 .job details[open] summary{margin-bottom:.2em}
+.ai-list{max-width:780px}
+.ai-list h3{margin:1.2em 0 .3em;font-size:1.05rem;color:var(--pond-deep)}
+.ai-list ul{margin:0;padding-left:1.1em;color:var(--ink-soft);font-size:1rem}
+.ai-list li{margin:.35em 0;text-wrap:pretty}
 .toolshed{margin-top:40px}
 .toolshed summary{cursor:pointer;font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--ink)}
 .toolshed .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 36px;margin-top:20px}
@@ -266,7 +270,7 @@ footer a{color:#fff}
   </div>
 
 <header class="hero" id="top">
-  <nav class="hero-nav" aria-label="Sections"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#games">Games</a><a href="#contact">Contact</a><a href="/doctor">Static resume</a></nav>
+  <nav class="hero-nav" aria-label="Sections"><a href="#ai">AI</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#games">Games</a><a href="#contact">Contact</a><a href="/doctor">Static resume</a></nav>
   <div class="hero-copy">
     <h1 class="name" id="name" aria-label="Doctor">Doct<span class="swash"><svg viewBox="-54 -54 108 108" aria-hidden="true"><defs><radialGradient id="rh" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="52"><stop offset="0" stop-color="#6E0E2A"/><stop offset=".32" stop-color="#B4203F"/><stop offset=".72" stop-color="#DB4560"/><stop offset="1" stop-color="#F6A3AF"/></radialGradient></defs><g transform="rotate(36)"><path d="M0 3C-6 -5 -19 -17 -24 -31C-27 -40 -22 -46 -16 -46C-13 -52 -6 -54 -1 -50C4 -55 12 -53 15 -47C22 -47 27 -40 24 -31C19 -17 6 -5 0 3Z" fill="url(#rh)" stroke="#8A1433" stroke-width="1" stroke-opacity=".6"/><path d="M0 -6C-1 -18 -1 -30 0 -41M-3 -10C-8 -20 -13 -28 -16 -35M3 -10C8 -20 13 -28 16 -35" fill="none" stroke="#8E1734" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round"/></g><g transform="rotate(108)"><path d="M0 3C-6 -5 -19 -17 -24 -31C-27 -40 -22 -46 -16 -46C-13 -52 -6 -54 -1 -50C4 -55 12 -53 15 -47C22 -47 27 -40 24 -31C19 -17 6 -5 0 3Z" fill="url(#rh)" stroke="#8A1433" stroke-width="1" stroke-opacity=".6"/><path d="M0 -6C-1 -18 -1 -30 0 -41M-3 -10C-8 -20 -13 -28 -16 -35M3 -10C8 -20 13 -28 16 -35" fill="none" stroke="#8E1734" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round"/></g><g transform="rotate(180)"><path d="M0 3C-6 -5 -19 -17 -24 -31C-27 -40 -22 -46 -16 -46C-13 -52 -6 -54 -1 -50C4 -55 12 -53 15 -47C22 -47 27 -40 24 -31C19 -17 6 -5 0 3Z" fill="url(#rh)" stroke="#8A1433" stroke-width="1" stroke-opacity=".6"/><path d="M0 -6C-1 -18 -1 -30 0 -41M-3 -10C-8 -20 -13 -28 -16 -35M3 -10C8 -20 13 -28 16 -35" fill="none" stroke="#8E1734" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round"/></g><g transform="rotate(252)"><path d="M0 3C-6 -5 -19 -17 -24 -31C-27 -40 -22 -46 -16 -46C-13 -52 -6 -54 -1 -50C4 -55 12 -53 15 -47C22 -47 27 -40 24 -31C19 -17 6 -5 0 3Z" fill="url(#rh)" stroke="#8A1433" stroke-width="1" stroke-opacity=".6"/><path d="M0 -6C-1 -18 -1 -30 0 -41M-3 -10C-8 -20 -13 -28 -16 -35M3 -10C8 -20 13 -28 16 -35" fill="none" stroke="#8E1734" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round"/></g><g transform="rotate(324)"><path d="M0 3C-6 -5 -19 -17 -24 -31C-27 -40 -22 -46 -16 -46C-13 -52 -6 -54 -1 -50C4 -55 12 -53 15 -47C22 -47 27 -40 24 -31C19 -17 6 -5 0 3Z" fill="url(#rh)" stroke="#8A1433" stroke-width="1" stroke-opacity=".6"/><path d="M0 -6C-1 -18 -1 -30 0 -41M-3 -10C-8 -20 -13 -28 -16 -35M3 -10C8 -20 13 -28 16 -35" fill="none" stroke="#8E1734" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round"/></g><circle cx="-3.3" cy="-12.6" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="-1.3" cy="-14.9" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="1.1" cy="-13.0" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="3.8" cy="-14.5" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="-4.5" cy="-17.4" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="-1.7" cy="-19.9" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="1.5" cy="-17.9" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="5.0" cy="-19.4" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="-5.8" cy="-22.3" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="-2.1" cy="-24.9" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="2.0" cy="-22.9" r="1.1" fill="#5E0C24" opacity=".7"/><circle cx="6.3" cy="-24.2" r="1.1" fill="#5E0C24" opacity=".7"/><path d="M0 3Q-6.1 -2.6 -17.6 -3.5" fill="none" stroke="#FFE3E4" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="-17.6" cy="-3.5" rx="2.3" ry="1.6" fill="#6B2A1E"/><path d="M0 3Q-6.3 -7.5 -17.9 -10.0" fill="none" stroke="#FFE3E4" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="-17.9" cy="-10.0" rx="2.3" ry="1.6" fill="#6B2A1E"/><path d="M0 3Q-5.3 -12.8 -15.2 -17.1" fill="none" stroke="#FFE3E4" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="-15.2" cy="-17.1" rx="2.3" ry="1.6" fill="#6B2A1E"/><path d="M0 3Q-2.0 -10.0 -5.8 -13.3" fill="none" stroke="#FFE3E4" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="-5.8" cy="-13.3" rx="2.3" ry="1.6" fill="#6B2A1E"/><path d="M0 3Q-0.2 -13.3 -0.4 -17.7" fill="none" stroke="#FFE3E4" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="-0.4" cy="-17.7" rx="2.3" ry="1.6" fill="#6B2A1E"/><path d="M0 3Q2.5 -15.3 7.2 -20.4" fill="none" stroke="#FFE3E4" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="7.2" cy="-20.4" rx="2.3" ry="1.6" fill="#6B2A1E"/><path d="M0 3Q3.5 -8.6 10.1 -11.5" fill="none" stroke="#FFE3E4" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="10.1" cy="-11.5" rx="2.3" ry="1.6" fill="#6B2A1E"/><path d="M0 3Q6.1 -8.0 17.3 -10.6" fill="none" stroke="#FFE3E4" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="17.3" cy="-10.6" rx="2.3" ry="1.6" fill="#6B2A1E"/><path d="M0 3Q8.6 -5.3 24.5 -7.1" fill="none" stroke="#FFE3E4" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="24.5" cy="-7.1" rx="2.3" ry="1.6" fill="#6B2A1E"/></svg></span>r</h1>
     <p class="aka" id="aka">“Cliff Waters”</p>
@@ -288,6 +292,14 @@ footer a{color:#fff}
       <p>I mentor engineers, care a lot about code review, and work directly with product and risk teams. After hours I build AI tools, trading platforms and games, and I’m an FAA-certified drone pilot. My roots are in Nepal, which is where this garden’s flowers come from.</p>
     </div>
     <p class="pull">“Jasto desh, ustai bhesh.” As the land, so the dress. I try to build that way too: fit the system to the place it has to live.</p>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <h2>Working with AI</h2>
+    <p class="lede">AI is part of how I work: on the job at Mastercard, and with Claude on my own projects.</p>
+    <div class="ai-list" id="aiList"></div>
   </div>
 </section>
 
@@ -392,6 +404,20 @@ const YEARS = (d => d.getFullYear() - CAREER_START[0] - (d.getMonth() + 1 < CARE
 document.getElementById('yrsWord').textContent = ['Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'][YEARS - 8] || YEARS;
 const PROFILE = {
   stats: [ [YEARS + "+","years engineering"], ["29+","services & UIs migrated"], ["21","Spring Boot projects unified"], ["100K+","daily users served"] ],
+  ai: [
+    { label:"At Mastercard", items:[
+      "Authored AI agent skills, prompts, and context packs for the team, including spec-driven sprint planning artifacts and a GitHub Copilot CLI demo.",
+      "Packaged the Java 8 to 17 and 21 upgrade process as a reusable GitHub Copilot migration skill, contributed to an internal engineering skills repository.",
+      "Wired an AI chatbot service and UI to Databricks with SAML authentication.",
+    ]},
+    { label:"With Claude, on my own projects", items:[
+      "Built features on the Anthropic Claude API: resume and cover-letter tailoring in JobHunt.ai, screenwriting in Cinecraft, and prediction-market question generation with structured JSON output in Predix.",
+      "Use Claude Code on LeadTrade and Predix for design and code changes, browser checks, and pull requests.",
+    ]},
+    { label:"At Visa", items:[
+      "Used an early version of ChatGPT for help with some database queries in Spring Data JPA.",
+    ]},
+  ],
   jobs: [
     { co:"Mastercard", where:"St. Louis, MO", role:"Senior Software Developer", when:"Dec 2023 – Present",
       gist:"Engineer on Mastercard’s issuer and acquirer insights products, delivering near-real-time authorization analytics, threshold alerts, fraud early-detection, and transaction-investigation tools to card issuers and acquirers worldwide.",
@@ -401,7 +427,7 @@ const PROFILE = {
         "Migrated a transaction-investigation backend from .NET Core to Spring Boot 4 / Java 21 while keeping the Angular front end compatible.",
       ],
       more:[
-        "Upgraded services and batch jobs from Java 8 to Java 17 and Java 21, then packaged the process as a reusable GitHub Copilot migration skill.",
+        "Upgraded services and batch jobs from Java 8 to Java 17 and Java 21, and migrated acquirer APIs, UI, and a shared common service from a legacy multi-tenant platform to dedicated product infrastructure.",
         "Delivered Free vs. Premium entitlements for acquirers across five services and built issuer Custom Alerts APIs with threshold endpoints and default email-notification preferences.",
         "Remediated Checkmarx CxOne and GitHub Advanced Security findings, resolving the large majority of High/Critical dependency CVEs, and raised SonarQube new-code coverage to meet the 80% quality gate.",
         "Built a one-command Docker Compose / dev-container environment that runs ~10 services across 11 repositories offline, replacing manual multi-repo setup and VPN dependence.",
@@ -456,7 +482,7 @@ const PROFILE = {
     ["APIs & messaging","REST, gRPC, Apache Kafka, RabbitMQ, JMS / IBM MQ, WebSockets, OAuth2 / OIDC / JWT, OpenAPI"],
     ["Databases","Oracle 19c, PostgreSQL, MongoDB, Redis, IBM DB2, MySQL, DynamoDB"],
     ["Cloud & DevOps","AWS (EC2, S3, Lambda, ECS, RDS), Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, Cloudflare Pages, Splunk"],
-    ["AI","Anthropic Claude API, LLM prompt engineering, retrieval-augmented generation, Supabase, Alpaca Markets API"],
+    ["AI","Anthropic Claude API, Claude Code, GitHub Copilot CLI, LLM prompt engineering, retrieval-augmented generation, Supabase, Alpaca Markets API"],
     ["Testing & quality","JUnit 5, Mockito, Testcontainers, Jest, Selenium, SonarQube, OWASP Dependency-Check"],
     ["Practices","Agile / Scrum, TDD / BDD, CI/CD, domain-driven design, design patterns, SOLID, code review"],
   ],
@@ -500,6 +526,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ---------- render content ---------- */
 $('#stats').innerHTML = PROFILE.stats.map(([n,l])=>`<div><dt>${n}</dt><dd>${l}</dd></div>`).join('');
+$('#aiList').innerHTML = PROFILE.ai.map(g=>`<h3>${g.label}</h3><ul>${g.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
 $('#timeline').innerHTML = PROFILE.jobs.map(j=>`<li class="job"><div class="top"><h3>${j.co}</h3><span class="when">${j.when} · ${j.where}</span></div><p class="role">${j.role}</p><p class="gist">${j.gist}</p><ul>${j.top.map(x=>`<li>${x}</li>`).join('')}</ul>${j.more.length?`<details><summary>${j.more.length} more highlights</summary><ul>${j.more.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}</li>`).join('');
 $('#toolshed').innerHTML = PROFILE.toolshed.map(([h,t])=>`<div><h4>${h}</h4><p>${t}</p></div>`).join('');
 $('#creds').innerHTML = PROFILE.creds.map(([h,t])=>`<div><h4>${h}</h4><p>${t}</p></div>`).join('');
