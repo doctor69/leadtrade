@@ -129,7 +129,7 @@ export const summary: string[] = [
   'Led the migration of <strong>29+ services, batch jobs, and UIs</strong> to GitHub and an enterprise <strong>CI/CD platform</strong> while keeping existing deployments unaffected.',
   'Led <strong>monolith-to-microservices modernization</strong> of 8 J2EE applications with Spring Boot, Docker, and Kubernetes — cutting deployment time from <strong>4 hours to 15 minutes</strong>.',
   'Builds <strong>near-real-time authorization analytics, threshold alerts, and transaction-investigation tools</strong> for card issuers and acquirers worldwide on Java 17/21, Spring Boot, and Oracle.',
-  'Hands-on across the full stack and the full lifecycle: <strong>relational and NoSQL data modeling</strong> (Oracle, PostgreSQL, DB2, MongoDB, Redis), <strong>CI/CD automation</strong> (Jenkins, GitHub Actions, Terraform), and <strong>observability</strong> (Datadog, Splunk).',
+  'Hands-on across the full stack and the full lifecycle: <strong>relational and NoSQL data modeling</strong> (Oracle, PostgreSQL, DB2, MongoDB, Redis), <strong>CI/CD automation</strong> (Jenkins, GitHub Actions, Terraform), and <strong>observability</strong> (Splunk).',
   'Mentors engineers, drives code review and secure-by-default standards, and partners directly with product and risk stakeholders in <strong>Agile/Scrum</strong> delivery.',
 ];
 
@@ -146,7 +146,6 @@ export const coreCompetencies: string[] = [
   'Spring Boot 3.x & Spring Cloud',
   'Microservices Architecture',
   'RESTful API Design',
-  'GraphQL',
   'Apache Kafka / Event-Driven Systems',
   'Amazon Web Services (AWS)',
   'Docker & Kubernetes',
@@ -199,7 +198,6 @@ export const skillGroups: SkillGroup[] = [
     label: 'APIs & Messaging',
     items: [
       'REST',
-      'GraphQL',
       'gRPC',
       'Apache Kafka',
       'RabbitMQ',
@@ -223,7 +221,6 @@ export const skillGroups: SkillGroup[] = [
       'Jenkins',
       'GitHub Actions',
       'Cloudflare Pages',
-      'Datadog',
       'Splunk',
     ],
   },
@@ -280,6 +277,7 @@ export const experience: Experience[] = [
           'Consolidated <strong>data-warehouse schema handling across 21 Spring Boot projects</strong> behind a shared utility, removing hard-coded schema references and simplifying environment promotion; led the cutover to new data-warehouse service names and authored Oracle DDL for new tables.',
           'Implemented <strong>MDES tokenization observability</strong> logic for acquirer aggregate batches and detailed datasets.',
           'Built <strong>WireMock-based API mocks</strong> (including a 38-endpoint payments-intelligence API) so UI and integration teams could develop before backends existed.',
+          'Used <strong>Redis</strong> in one of the insights applications.',
         ],
       },
       {
@@ -320,6 +318,7 @@ export const experience: Experience[] = [
       'Owned the <strong>containerization strategy</strong> — authored Docker images and Kubernetes manifests for 12 microservices with liveness/readiness probes and horizontal auto-scaling.',
       'Built a <strong>secure authentication framework</strong> (SSO, LDAP, OAuth2, MFA) for <strong>50K+ concurrent users</strong> and automated SSL/TLS certificate rotation to maintain <strong>PCI-DSS compliance</strong>.',
       'Introduced <strong>asynchronous processing</strong> with Spring <code>@Async</code>, CompletableFuture, and durable message queues across payment workflows, raising throughput <strong>60%</strong>.',
+      'Worked on an application that consumed <strong>Apache Kafka</strong> events as a listener.',
       'Drove quality to <strong>85%+ code coverage</strong> with JUnit 5, Mockito, and consumer-driven contract tests, retiring <strong>40% of technical debt</strong> through SonarQube-guided refactoring.',
     ],
   },
@@ -339,6 +338,7 @@ export const experience: Experience[] = [
       'Created a <strong>reusable component library</strong> of 50+ Storybook-documented React components, cutting feature development time <strong>30%</strong> across four teams.',
       'Delivered <strong>real-time market features</strong> over WebSockets and Server-Sent Events for live pricing, trade notifications, and threshold alerts.',
       'Integrated <strong>JMS / IBM MQ</strong> for asynchronous service-to-service messaging with request-reply correlation, timeout handling, and exponential-backoff retries.',
+      'Worked on an application that consumed <strong>Apache Kafka</strong> events as a listener.',
       'Established <strong>Jenkins CI/CD</strong> with Maven builds, automated regression suites, and blue-green deployments; migrated the codebase from SVN to Git with a GitFlow branching model.',
     ],
   },
