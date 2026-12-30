@@ -111,17 +111,17 @@ export const contactChannels: ContactChannel[] = [
 /** Headline numbers. Each one is restated inside an experience bullet so it survives parsing. */
 export const metrics: Metric[] = [
   { value: yearsLabel, label: 'Years Engineering', isYears: true },
-  { value: '2M+', label: 'Daily Transactions' },
-  { value: '99.95%', label: 'Production Uptime' },
-  { value: '50+', label: 'APIs Delivered' },
+  { value: '29+', label: 'Services & UIs Migrated' },
+  { value: '21', label: 'Spring Boot Projects Unified' },
+  { value: '100K+', label: 'Daily Users Served' },
 ];
 
 export const summary: string[] = [
   'Senior Full Stack Software Engineer with <strong><span data-years>' + yearsLabel + '</span> years</strong> building and scaling enterprise-grade distributed systems in payments and financial services, using <strong>Java (8–21), Spring Boot, microservices, React, TypeScript, and AWS</strong>.',
-  'Designed and shipped <strong>50+ production REST and GraphQL APIs</strong> serving <strong>2M+ transactions per day</strong> at <strong>99.95% uptime</strong> with sub-100ms response times.',
-  'Led <strong>monolith-to-microservices modernization</strong> with Docker, Kubernetes, and AWS ECS — cutting infrastructure cost <strong>35%</strong> and deployment time from 4 hours to 15 minutes.',
-  'Deep expertise in <strong>event-driven architecture</strong> with Apache Kafka, RabbitMQ, and JMS, processing <strong>500K+ events/hour</strong> with exactly-once semantics and dead-letter recovery.',
-  'Hands-on across the full stack and the full lifecycle: <strong>relational and NoSQL data modeling</strong> (Oracle, PostgreSQL, DB2, MongoDB, Redis), <strong>CI/CD automation</strong> (Jenkins, GitHub Actions, Terraform), and <strong>observability</strong> (Datadog, Splunk).',
+  'Led the migration of <strong>29+ services, batch jobs, and UIs</strong> to GitHub and an enterprise <strong>CI/CD platform</strong> while keeping existing deployments unaffected.',
+  'Led <strong>monolith-to-microservices modernization</strong> of 8 J2EE applications with Spring Boot, Docker, and Kubernetes — cutting deployment time from <strong>4 hours to 15 minutes</strong>.',
+  'Builds <strong>near-real-time authorization analytics, threshold alerts, and transaction-investigation tools</strong> for card issuers and acquirers worldwide on Java 17/21, Spring Boot, and Oracle.',
+  'Hands-on across the full stack and the full lifecycle: <strong>relational and NoSQL data modeling</strong> (Oracle, PostgreSQL, DB2, MongoDB, Redis), <strong>CI/CD automation</strong> (Jenkins, GitHub Actions, Terraform), and <strong>observability</strong> (Splunk).',
   'Mentors engineers, drives code review and secure-by-default standards, and partners directly with product and risk stakeholders in <strong>Agile/Scrum</strong> delivery.',
 ];
 
@@ -138,7 +138,6 @@ export const coreCompetencies: string[] = [
   'Spring Boot 3.x & Spring Cloud',
   'Microservices Architecture',
   'RESTful API Design',
-  'GraphQL',
   'Apache Kafka / Event-Driven Systems',
   'Amazon Web Services (AWS)',
   'Docker & Kubernetes',
@@ -191,7 +190,6 @@ export const skillGroups: SkillGroup[] = [
     label: 'APIs & Messaging',
     items: [
       'REST',
-      'GraphQL',
       'gRPC',
       'Apache Kafka',
       'RabbitMQ',
@@ -215,13 +213,12 @@ export const skillGroups: SkillGroup[] = [
       'Jenkins',
       'GitHub Actions',
       'Cloudflare Pages',
-      'Datadog',
       'Splunk',
     ],
   },
   {
     label: 'AI & Modern Stack',
-    items: ['Anthropic Claude API', 'LLM Prompt Engineering', 'Retrieval-Augmented Generation', 'Supabase', 'Alpaca Markets API'],
+    items: ['Anthropic Claude API', 'Claude Code', 'GitHub Copilot CLI', 'LLM Prompt Engineering', 'Retrieval-Augmented Generation', 'Supabase', 'Alpaca Markets API'],
   },
   {
     label: 'Testing & Quality',
@@ -237,6 +234,34 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+/** AI work, shown directly before the job history. */
+export const aiExperience: { intro: string; groups: { label: string; bullets: string[] }[] } = {
+  intro: 'AI is part of how I work: on the job at Mastercard, and with Claude on my own projects.',
+  groups: [
+    {
+      label: 'At Mastercard',
+      bullets: [
+        'Authored <strong>AI agent skills, prompts, and context packs</strong> for the team, including spec-driven sprint planning artifacts and a GitHub Copilot CLI demo.',
+        'Packaged the Java 8 to 17 and 21 upgrade process as a <strong>reusable GitHub Copilot migration skill</strong>, contributed to an internal engineering skills repository.',
+        'Wired an <strong>AI chatbot</strong> service and UI to <strong>Databricks</strong> with SAML authentication.',
+      ],
+    },
+    {
+      label: 'With Claude, on my own projects',
+      bullets: [
+        'Built features on the <strong>Anthropic Claude API</strong>: resume and cover-letter tailoring in JobHunt.ai, screenwriting in Cinecraft, and prediction-market question generation with structured JSON output in Predix.',
+        'Use <strong>Claude Code</strong> on LeadTrade and Predix for design and code changes, browser checks, and pull requests.',
+      ],
+    },
+    {
+      label: 'At Visa',
+      bullets: [
+        'Used an early version of <strong>ChatGPT</strong> for help with some database queries in Spring Data JPA.',
+      ],
+    },
+  ],
+};
+
 export const experience: Experience[] = [
   {
     company: 'Mastercard',
@@ -246,16 +271,16 @@ export const experience: Experience[] = [
     startDate: '2023-12-01',
     endDate: null,
     scope:
-      'Own backend architecture for high-volume payment services on Java 21 and Spring Boot 3.x, spanning API design, event streaming, performance, and release engineering.',
+      'Engineer on Mastercard’s issuer and acquirer insights products, delivering near-real-time authorization analytics, threshold alerts, fraud early-detection, and transaction-investigation tools to card issuers and acquirers worldwide.',
     bullets: [
-      'Architected and delivered <strong>high-throughput RESTful APIs</strong> on Spring Boot 3.x and Java 21 that process <strong>2M+ daily payment transactions</strong> with <strong>sub-100ms response times</strong> and <strong>99.95% uptime</strong>.',
-      'Designed a <strong>microservices platform</strong> fronted by Spring Cloud Gateway with rate limiting, Resilience4j circuit breakers, and OAuth2/JWT authorization — eliminating cascading failures across 15+ downstream services.',
-      'Led the <strong>Java 8 → Java 21 migration</strong> for 15+ enterprise applications, adopting records, pattern matching, and virtual threads to gain <strong>30% throughput</strong> and remove <strong>25% of legacy code</strong>.',
-      'Built <strong>GraphQL APIs</strong> with Spring for GraphQL, using DataLoader batching and optimized resolvers to eliminate over-fetching and improve mobile client performance <strong>45%</strong>.',
-      'Implemented <strong>event-driven payment processing</strong> on Apache Kafka handling <strong>500K+ events/hour</strong> with exactly-once semantics, idempotent consumers, and dead-letter queue recovery.',
-      'Engineered a <strong>Redis caching layer</strong> (cache-aside with tiered TTL policies) that cut database load <strong>60%</strong> and reduced API response times from 500ms to 80ms.',
-      'Automated <strong>CI/CD pipelines</strong> in Jenkins delivering <strong>50+ zero-downtime production releases per month</strong>, gated by automated unit, integration, SonarQube, and OWASP security scans.',
-      'Mentored <strong>4 junior engineers</strong> on Spring Boot idioms, Java 21 features, and microservices patterns through structured code review and pair programming.',
+      'Led the <strong>Bitbucket → GitHub and on-prem Jenkins → enterprise CI/CD platform migration</strong> for <strong>29+ services, batch jobs, and UIs</strong>, rebuilding pipelines while keeping existing deployments unaffected.',
+      'Upgraded services and batch jobs from <strong>Java 8 to Java 17 and Java 21</strong>, and migrated acquirer APIs, UI, and a shared common service from a legacy multi-tenant platform to dedicated product infrastructure.',
+      'Delivered <strong>Free vs. Premium entitlements</strong> for acquirers across five services and built issuer <strong>Custom Alerts APIs</strong> with threshold endpoints and default email-notification preferences.',
+      'Consolidated <strong>data-warehouse schema handling across 21 Spring Boot projects</strong> behind a shared utility, removing hard-coded schema references and simplifying environment promotion.',
+      'Migrated a <strong>transaction-investigation backend from .NET Core to Spring Boot 4 / Java 21</strong> while keeping the Angular front end compatible.',
+      'Remediated <strong>Checkmarx CxOne and GitHub Advanced Security</strong> findings, resolving the large majority of High/Critical dependency CVEs, and raised SonarQube new-code coverage to meet the <strong>80% quality gate</strong>.',
+      'Built a <strong>one-command Docker Compose / dev-container environment</strong> that runs ~10 services across 11 repositories offline, replacing manual multi-repo setup and VPN dependence.',
+      'Used <strong>Redis</strong> in one of the insights applications.',
     ],
   },
   {
@@ -273,6 +298,7 @@ export const experience: Experience[] = [
       'Owned the <strong>containerization strategy</strong> — authored Docker images and Kubernetes manifests for 12 microservices with liveness/readiness probes and horizontal auto-scaling.',
       'Built a <strong>secure authentication framework</strong> (SSO, LDAP, OAuth2, MFA) for <strong>50K+ concurrent users</strong> and automated SSL/TLS certificate rotation to maintain <strong>PCI-DSS compliance</strong>.',
       'Introduced <strong>asynchronous processing</strong> with Spring <code>@Async</code>, CompletableFuture, and durable message queues across payment workflows, raising throughput <strong>60%</strong>.',
+      'Worked on an application that consumed <strong>Apache Kafka</strong> events as a listener.',
       'Drove quality to <strong>85%+ code coverage</strong> with JUnit 5, Mockito, and consumer-driven contract tests, retiring <strong>40% of technical debt</strong> through SonarQube-guided refactoring.',
     ],
   },
@@ -292,18 +318,19 @@ export const experience: Experience[] = [
       'Created a <strong>reusable component library</strong> of 50+ Storybook-documented React components, cutting feature development time <strong>30%</strong> across four teams.',
       'Delivered <strong>real-time market features</strong> over WebSockets and Server-Sent Events for live pricing, trade notifications, and threshold alerts.',
       'Integrated <strong>JMS / IBM MQ</strong> for asynchronous service-to-service messaging with request-reply correlation, timeout handling, and exponential-backoff retries.',
+      'Worked on an application that consumed <strong>Apache Kafka</strong> events as a listener.',
       'Established <strong>Jenkins CI/CD</strong> with Maven builds, automated regression suites, and blue-green deployments; migrated the codebase from SVN to Git with a GitFlow branching model.',
     ],
   },
 ];
 
 export const achievements: string[] = [
-  'Cut API response times <strong>70%</strong> through Redis caching and query-plan tuning.',
-  'Led a Java 8 → 21 migration delivering <strong>30% throughput gain</strong> and a smaller memory footprint.',
-  'Architected a payments platform sustaining <strong>2M+ daily transactions</strong> at <strong>99.95% uptime</strong>.',
-  'Scaled release cadence from monthly to <strong>50+ deployments per month</strong> with zero downtime.',
-  'Reduced production incidents <strong>40%</strong> via automated testing and observability instrumentation.',
-  'Lowered infrastructure spend <strong>35%</strong> by containerizing and right-sizing microservices.',
+  'Led a CI/CD platform migration for <strong>29+ services, batch jobs, and UIs</strong> with existing deployments unaffected.',
+  'Upgraded services and batch jobs from <strong>Java 8 to 17 and 21</strong> and packaged the process as a reusable GitHub Copilot skill.',
+  'Consolidated data-warehouse schema handling across <strong>21 Spring Boot projects</strong> behind one shared utility.',
+  'Migrated a transaction-investigation backend from <strong>.NET Core to Spring Boot 4 / Java 21</strong>.',
+  'Built a one-command local environment running <strong>~10 services across 11 repositories</strong> offline.',
+  'Raised SonarQube new-code coverage to meet the <strong>80% quality gate</strong>.',
 ];
 
 export const projects: Project[] = [
