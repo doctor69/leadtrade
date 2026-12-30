@@ -127,6 +127,7 @@ body.reading .hint{opacity:0}
 .job:nth-child(3)::before{background:#7B6BB0}
 .job .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 20px}
 .job h3{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,3vw,2.2rem);margin:0;line-height:1.15}
+.job .co-logo{height:28px;width:auto;vertical-align:middle;margin-right:14px}
 .job .when{color:var(--ink-soft);font-size:.98rem;white-space:nowrap}
 .job .role{margin:.2em 0 .6em;color:var(--pond-deep);font-weight:700}
 .job .gist{margin:0 0 .8em;color:var(--ink)}
@@ -425,7 +426,7 @@ const PROFILE = {
     ]},
   ],
   jobs: [
-    { co:"Mastercard", where:"St. Louis, MO", role:"Senior Software Developer", when:"Dec 2023 – Present",
+    { co:"Mastercard", logo:"/doctor/logos/mastercard.svg", where:"St. Louis, MO", role:"Senior Software Developer", when:"Dec 2023 – Present",
       gist:"Engineer on Mastercard’s issuer and acquirer insights products, delivering near-real-time authorization analytics, threshold alerts, fraud early-detection, and transaction-investigation tools to card issuers and acquirers worldwide.",
       top:[
         "Led the Bitbucket → GitHub and on-prem Jenkins → enterprise CI/CD platform migration for 29+ services, batch jobs, and UIs, rebuilding pipelines while keeping existing deployments unaffected.",
@@ -439,7 +440,7 @@ const PROFILE = {
         "Built a one-command Docker Compose / dev-container environment that runs ~10 services across 11 repositories offline, replacing manual multi-repo setup and VPN dependence.",
         "Used Redis in one of the insights applications.",
       ]},
-    { co:"Visa", where:"Austin, TX", role:"Java Full Stack Software Developer", when:"Sep 2022 – Nov 2023",
+    { co:"Visa", logo:"/doctor/logos/visa.png", where:"Austin, TX", role:"Java Full Stack Software Developer", when:"Sep 2022 – Nov 2023",
       gist:"Modernized legacy payment applications into containerized Spring Boot services and hardened authentication for PCI-DSS compliance.",
       top:[
         "Led the move of 8 monolithic J2EE applications to Spring Boot microservices, taking deployments from 4 hours to 15 minutes.",
@@ -452,7 +453,7 @@ const PROFILE = {
         "Worked on an application that consumed Apache Kafka events as a listener.",
         "Raised code coverage to 85%+ with JUnit 5, Mockito and contract tests, retiring 40% of technical debt.",
       ]},
-    { co:"State Street", where:"Quincy, MA", role:"Java Full Stack Software Developer", when:"Nov 2017 – Feb 2022",
+    { co:"State Street", logo:"/doctor/logos/state-street.svg", where:"Quincy, MA", role:"Java Full Stack Software Developer", when:"Nov 2017 – Feb 2022",
       gist:"Full-stack delivery for institutional financial platforms: Spring APIs, reactive services and a React design system replacing legacy front ends.",
       top:[
         "Designed REST APIs on Spring MVC and Spring Boot serving 100K+ daily active users across regions.",
@@ -533,7 +534,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 /* ---------- render content ---------- */
 $('#stats').innerHTML = PROFILE.stats.map(([n,l])=>`<div><dt>${n}</dt><dd>${l}</dd></div>`).join('');
 $('#aiList').innerHTML = PROFILE.ai.map(g=>`<h3>${g.label}</h3><ul>${g.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
-$('#timeline').innerHTML = PROFILE.jobs.map(j=>`<li class="job"><div class="top"><h3>${j.co}</h3><span class="when">${j.when} · ${j.where}</span></div><p class="role">${j.role}</p><p class="gist">${j.gist}</p><ul>${j.top.map(x=>`<li>${x}</li>`).join('')}</ul>${j.more.length?`<details><summary>${j.more.length} more highlights</summary><ul>${j.more.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}</li>`).join('');
+$('#timeline').innerHTML = PROFILE.jobs.map(j=>`<li class="job"><div class="top"><h3>${j.logo?`<img class="co-logo" src="${j.logo}" alt="">`:''}${j.co}</h3><span class="when">${j.when} · ${j.where}</span></div><p class="role">${j.role}</p><p class="gist">${j.gist}</p><ul>${j.top.map(x=>`<li>${x}</li>`).join('')}</ul>${j.more.length?`<details><summary>${j.more.length} more highlights</summary><ul>${j.more.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}</li>`).join('');
 $('#toolshed').innerHTML = PROFILE.toolshed.map(([h,t])=>`<div><h4>${h}</h4><p>${t}</p></div>`).join('');
 $('#creds').innerHTML = PROFILE.creds.map(([h,t])=>`<div><h4>${h}</h4><p>${t}</p></div>`).join('');
 $('#openTo').textContent = PROFILE.openTo;

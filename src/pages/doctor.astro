@@ -791,6 +791,7 @@ const jsonLd = {
                 margin-bottom: 7px;
             }
 
+            .job-logo { height: 20px; width: auto; vertical-align: middle; margin-right: 10px; }
             .ai-group { margin: 12px 0 6px; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
             .job-bullets, .project-bullets { list-style: none; }
             .job-bullets li, .project-bullets li {
@@ -1036,6 +1037,7 @@ const jsonLd = {
                 .summary-list li { font-size: 8.4pt; }
                 .job-bullets li, .project-bullets li { font-size: 8.2pt; }
                 .job-scope { font-size: 8.3pt; }
+                .job-logo { height: 11pt; margin-right: 5pt; }
                 .ai-group { font-size: 8.4pt; margin: 5px 0 2px; }
                 .achievement-item { font-size: 8.1pt; }
                 .competency { font-size: 8pt; }
@@ -1270,7 +1272,7 @@ const jsonLd = {
                         {experience.map((job) => (
                             <div class="job">
                                 <div class="job-top">
-                                    <h3 class="job-company">{job.company}</h3>
+                                    <h3 class="job-company">{job.logo && <img class="job-logo" src={job.logo} alt="" />}{job.company}</h3>
                                     <span class="job-location">{job.location}</span>
                                 </div>
                                 <div class="job-sub">

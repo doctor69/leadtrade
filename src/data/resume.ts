@@ -25,6 +25,8 @@ export interface SkillGroup {
 
 export interface Experience {
   company: string;
+  /** Employer logo, shown small beside the name. Marks belong to their owners; do not recolor or redraw. */
+  logo?: string;
   title: string;
   location: string;
   /** Human-readable range, e.g. "Dec 2023 – Present". */
@@ -265,6 +267,7 @@ export const aiExperience: { intro: string; groups: { label: string; bullets: st
 export const experience: Experience[] = [
   {
     company: 'Mastercard',
+    logo: '/doctor/logos/mastercard.svg',
     title: 'Senior Software Developer',
     location: 'St. Louis, MO',
     period: 'Dec 2023 – Present',
@@ -285,6 +288,7 @@ export const experience: Experience[] = [
   },
   {
     company: 'Visa',
+    logo: '/doctor/logos/visa.png',
     title: 'Java Full Stack Software Developer',
     location: 'Austin, TX',
     period: 'Sep 2022 – Nov 2023',
@@ -304,6 +308,7 @@ export const experience: Experience[] = [
   },
   {
     company: 'State Street Corporation',
+    logo: '/doctor/logos/state-street.svg',
     title: 'Java Full Stack Software Developer',
     location: 'Quincy, MA',
     period: 'Nov 2017 – Feb 2022',
