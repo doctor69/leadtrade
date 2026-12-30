@@ -136,6 +136,10 @@ body.reading .hint{opacity:0}
 .job summary{cursor:pointer;color:var(--pond-deep);font-weight:700;font-size:.95rem;list-style:none;margin-top:.6em}
 .job summary::-webkit-details-marker{display:none}
 .job details[open] summary{margin-bottom:.2em}
+#ai > .wrap{padding-bottom:124px}
+#ai > .wrap > :not(canvas){position:relative;z-index:1}
+#bots{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+@media print{#bots{display:none} #ai > .wrap{padding-bottom:52px}}
 .ai-list{max-width:780px}
 .ai-list h3{margin:1.2em 0 .3em;font-size:1.05rem;color:var(--pond-deep)}
 .ai-list ul{margin:0;padding-left:1.1em;color:var(--ink-soft);font-size:1rem}
@@ -238,6 +242,7 @@ footer a{color:#fff}
 @media (max-width:820px){
   section{padding:36px 10px}
   main section > .wrap{padding:34px 22px;border-radius:24px}
+  #ai > .wrap{padding-bottom:108px}
   .about,.game-grid{grid-template-columns:1fr;gap:32px}
   .creds{grid-template-columns:1fr}
   .job{padding-left:28px}
@@ -300,6 +305,7 @@ footer a{color:#fff}
     <h2>Working with AI</h2>
     <p class="lede">AI is part of how I work: on the job at Mastercard, and with Claude on my own projects.</p>
     <div class="ai-list" id="aiList"></div>
+    <canvas id="bots" aria-hidden="true"></canvas>
   </div>
 </section>
 
@@ -1416,6 +1422,113 @@ function railFrame(t){
   requestAnimationFrame(railFrame);
 }
 if(!reduce) requestAnimationFrame(railFrame);
+
+/* =====================================================
+   ROBOTS that live inside the AI box, and only there.
+   Three run along the floor, one climbs the walls and ceiling, one flies.
+   The canvas fills the box, so nothing can be drawn outside it.
+   ===================================================== */
+(function(){
+  const cv = document.getElementById('bots'), c = cv.getContext('2d'), INK = '#26304D';
+  let W = 0, H = 0, S = 1, last = 0, raf = 0, seen = false;
+  const floor = [
+    { draw: walker, x:.18, dir: 1, v:58, w:26, jump:0, vy:0 },
+    { draw: rover,  x:.52, dir:-1, v:34, w:44 },
+    { draw: roller, x:.80, dir: 1, v:92, w:24 },
+  ];
+  const climber = { d:.35, dir:1, v:46 }, drone = { x:0, y:0, tx:0, ty:0, wait:0, dir:-1 };
+  const line = (...p) => { c.beginPath(); c.moveTo(p[0],p[1]); for(let i=2;i<p.length;i+=2) c.lineTo(p[i],p[i+1]); c.stroke(); };
+  const dot = (x,y,r,f) => { c.fillStyle = f; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); };
+  const box = (x,y,w,h,r,f) => { c.fillStyle = f; c.beginPath(); c.roundRect ? c.roundRect(x,y,w,h,r) : c.rect(x,y,w,h); c.fill(); };
+  const pen = (w,col) => { c.lineWidth = w; c.strokeStyle = col || INK; c.lineCap = 'round'; };
+
+  // each robot is drawn standing on y = 0 and facing right
+  function walker(t){
+    const a = Math.sin(t/85), b = Math.abs(Math.cos(t/85))*2;
+    pen(3); line(-4,-13, -4+a*6,-6, -5+a*9,-1); line(4,-13, 4-a*6,-6, 3-a*9,-1);
+    c.translate(0,-b);
+    pen(2.5); line(-9,-22, -13-a*3,-15); line(9,-22, 13-a*3,-16);
+    box(-9,-27,18,15,4,'#C8374F'); box(-4,-23,8,5,2,'#F6C873');
+    box(-8,-40,17,12,4,'#F4E9F0'); pen(1.2); c.strokeRect(-7.4,-39.4,15.8,10.8);
+    dot(1,-34,1.9,INK); dot(6,-34,1.9,INK);
+    pen(1.5); line(0,-40,0,-45); dot(0,-46,2.2,Math.floor(t/400)%2 ? '#E9B44C' : '#C8374F');
+  }
+  function rover(t){
+    box(-20,-11,40,11,5.5,INK); [-13,-4.5,4.5,13].forEach(x => dot(x,-5.5,3,'#9AA3B2'));
+    c.fillStyle = '#fff'; for(let k=0;k<5;k++){ const x = -17 + ((k*8 + t/28) % 38); c.fillRect(x,-1.8,3,1.2); }
+    box(-15,-22,28,11,3,'#2F7F86'); box(-11,-19,9,4,1.5,'#BFE3E0');
+    const lift = Math.sin(t/600)*4;
+    pen(2.5); line(8,-22, 15,-31-lift, 23,-25-lift); pen(1.8); line(23,-25-lift,27,-28-lift); line(23,-25-lift,27,-22-lift);
+    pen(2); line(-7,-22,-7,-30); box(-13,-37,13,8,3,'#F4E9F0'); dot(-3,-33,2.2,INK);
+  }
+  function roller(t){
+    const a = t/110;
+    dot(0,-10,10,'#7B6BB0'); c.save(); c.translate(0,-10); c.rotate(a); pen(2,'#F4E9F0'); c.beginPath(); c.arc(0,0,6,0,4); c.stroke(); dot(0,-5,2,'#E9B44C'); c.restore();
+    c.save(); c.translate(2,-19); c.rotate(.1 + Math.sin(t/220)*.08);
+    c.fillStyle = '#F4E9F0'; c.beginPath(); c.arc(0,0,7.5,Math.PI,0); c.closePath(); c.fill(); pen(1.2); c.stroke();
+    dot(3,-3,1.9,INK); pen(1.2); line(-3,-7,-5,-12); c.restore();
+  }
+  function crawler(t){
+    pen(1.8); for(let k=0;k<4;k++){ const x = -7.5 + k*5, a = Math.sin(t/70 + k*Math.PI/2)*2.5, o = x < 0 ? -1 : 1; line(x,-7, x+o*5,-11, x+o*7+a,0); }
+    c.fillStyle = '#E9B44C'; c.beginPath(); c.ellipse(0,-7,10,5.5,0,0,7); c.fill(); pen(1.2); c.stroke();
+    dot(6,-8,1.8,INK); dot(2.5,-9,1.4,INK);
+  }
+  function flyer(t){
+    pen(2); line(-13,-8,13,-8); line(-13,-8,-13,-12); line(13,-8,13,-12);
+    c.fillStyle = 'rgba(38,48,77,.4)'; [-13,13].forEach(x => { c.beginPath(); c.ellipse(x,-13, 3 + 7*Math.abs(Math.sin(t/28 + x)), 1.6, 0,0,7); c.fill(); });
+    box(-8,-12,16,12,5,'#3E6FB0'); dot(3,-6,3.2,'#F4E9F0'); dot(4,-6,1.6,INK);
+    dot(-5,1,1.5,Math.floor(t/350)%2 ? '#FF4D4D' : 'rgba(255,77,77,.3)');
+  }
+  function place(draw, x, y, dir, t, rot){ c.save(); c.translate(x,y); if(rot) c.rotate(rot); c.scale(S*dir, S); draw(t); c.restore(); }
+
+  // open air: the gap right of the text on wide boxes, otherwise a low band above the floor
+  function target(){
+    const wide = W > 1000, x0 = wide ? 858 : 40, x1 = W - 50, y0 = wide ? 70 : H - 88, y1 = wide ? H - 130 : H - 74;
+    drone.tx = x0 + Math.random()*(x1-x0); drone.ty = y0 + Math.random()*(y1-y0); drone.wait = 400 + Math.random()*900;
+  }
+  function paint(t, dt){
+    c.clearRect(0,0,W,H);
+    const ground = H - 14, sec = dt/1000;
+    c.strokeStyle = 'rgba(38,48,77,.16)'; c.lineWidth = 1.5; c.setLineDash([2,7]); line(26,ground+1,W-26,ground+1); c.setLineDash([]);
+    // up the left wall, across the ceiling, down the right wall, and back
+    const wall = H - 76 - 34, top = W - 68, path = wall*2 + top;
+    climber.d += climber.dir*climber.v*S*sec/path; if(climber.d > 1 || climber.d < 0){ climber.d = Math.max(0,Math.min(1,climber.d)); climber.dir *= -1; }
+    const d = climber.d*path;
+    if(d < wall) place(crawler, 4, 34 + wall - d, -climber.dir, t, Math.PI/2);
+    else if(d < wall + top) place(crawler, 34 + d - wall, 4, -climber.dir, t, Math.PI);
+    else place(crawler, W-4, 34 + d - wall - top, -climber.dir, t, -Math.PI/2);
+    for(const b of floor){
+      const m = (b.w/2 + 12)*S; b.x += b.dir*b.v*S*sec;
+      if(b.x > W-m){ b.x = W-m; b.dir = -1; } else if(b.x < m){ b.x = m; b.dir = 1; }
+    }
+    // robots turn back when they catch up or meet, except the walker, who hops over anyone coming the other way
+    const w = floor[0];
+    if(dt) for(let i=0;i<3;i++) for(let k=i+1;k<3;k++){
+      const [l, r] = floor[i].x < floor[k].x ? [floor[i], floor[k]] : [floor[k], floor[i]], gap = r.x - l.x - (l.w + r.w)/2*S;
+      if(l.dir*l.v <= r.dir*r.v || w.jump) continue; // moving apart, or already in the air
+      const meet = l.dir > 0 && r.dir < 0;
+      if(meet && (l === w || r === w)){ if(gap < 12*S && gap > 0) w.vy = 175*S; }
+      else if(gap < 4*S && gap > -10*S){ if(meet) l.dir = -1, r.dir = 1; else if(l.dir > 0) l.dir = -1; else r.dir = 1; }
+    }
+    if(w.vy || w.jump){ w.jump += w.vy*sec; w.vy -= 420*S*sec; if(w.jump <= 0){ w.jump = 0; w.vy = 0; } }
+    for(const b of [floor[1],floor[2],w]) place(b.draw, b.x, ground - (b.jump||0), b.dir, t);
+    const dx = drone.tx - drone.x, dy = drone.ty - drone.y, dist = Math.hypot(dx,dy);
+    if(dist > 3){ const step = Math.min(dist, 60*S*sec); drone.x += dx/dist*step; drone.y += dy/dist*step; if(Math.abs(dx) > 4) drone.dir = Math.sign(dx); }
+    else if((drone.wait -= dt) <= 0) target();
+    place(flyer, drone.x, drone.y + Math.sin(t/300)*3, drone.dir, t);
+  }
+  function frame(t){ raf = 0; paint(t, Math.min(50, t - last)); last = t; run(); }
+  function run(){ if(seen && !reduce && !raf) raf = requestAnimationFrame(frame); }
+  function size(){
+    const w = cv.clientWidth, h = cv.clientHeight; if(!w || !h) return;
+    floor.forEach(b => b.x = W ? b.x*w/W : b.x*w); W = w; H = h; S = w < 700 ? .85 : 1.2;
+    cv.width = W*DPR; cv.height = H*DPR; c.setTransform(DPR,0,0,DPR,0,0);
+    target(); drone.x = drone.tx; drone.y = drone.ty; target();
+    paint(0, 0); // also the still picture for reduced motion
+  }
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(e => { seen = e[e.length-1].isIntersecting; if(seen){ last = performance.now(); run(); } else { cancelAnimationFrame(raf); raf = 0; } }).observe(cv);
+})();
 
 console.log('%c🪷 Namaste, curious one.','font:italic 22px "Newsreader",serif;color:#C8374F');
 console.log('%cThere are 6 easter eggs on this page. Try typing a greeting, or poke the sun.','font:14px Karla;color:#2F7F86');
