@@ -13,6 +13,7 @@ import {
   coreCompetencies,
   education,
   experience,
+  bulletGroups,
   metrics,
   profile,
   projects,
@@ -73,7 +74,9 @@ function buildResume(): string {
           '',
           toPlainText(job.scope),
           '',
-          bullets(job.bullets),
+          bulletGroups(job)
+            .map((group) => [group.label, bullets(group.bullets)].filter(Boolean).join('\n'))
+            .join('\n\n'),
         ].join('\n'),
       )
       .join('\n\n\n'),

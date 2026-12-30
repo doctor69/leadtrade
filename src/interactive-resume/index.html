@@ -132,6 +132,7 @@ body.reading .hint{opacity:0}
 .job .gist{margin:0 0 .8em;color:var(--ink)}
 .job ul{margin:0;padding-left:1.1em;color:var(--ink-soft);font-size:1rem}
 .job li{margin:.35em 0}
+.job h4{margin:1.1em 0 .2em;font-size:1rem;color:var(--ink)}
 .job details{margin-top:.4em}
 .job summary{cursor:pointer;color:var(--pond-deep);font-weight:700;font-size:.95rem;list-style:none;margin-top:.6em}
 .job summary::-webkit-details-marker{display:none}
@@ -284,7 +285,7 @@ footer a{color:#fff}
   <div class="wrap about">
     <div>
       <h2>Hello, I’m Saket.</h2>
-      <p>I build the quiet machinery behind money: APIs that settle 2 million payments a day, Kafka streams that never lose an event, and the dashboards that page someone before a customer notices. My home is Java and Spring Boot, with React and TypeScript on the front and Docker, Kubernetes and AWS underneath.</p>
+      <p>I build the quiet machinery behind money: near-real-time authorization analytics, alerts that flag trouble early, and the tools people use to investigate a transaction. My home is Java and Spring Boot, with React and TypeScript on the front and Docker, Kubernetes and AWS underneath.</p>
       <p>I mentor engineers, care a lot about code review, and work directly with product and risk teams. After hours I build AI tools, trading platforms and games, and I’m an FAA-certified drone pilot. My roots are in Nepal, which is where this garden’s flowers come from.</p>
     </div>
     <p class="pull">“Jasto desh, ustai bhesh.” As the land, so the dress. I try to build that way too: fit the system to the place it has to live.</p>
@@ -391,21 +392,48 @@ const CAREER_START = [2017, 11]; // year, month: experience everywhere on the pa
 const YEARS = (d => d.getFullYear() - CAREER_START[0] - (d.getMonth() + 1 < CAREER_START[1] ? 1 : 0))(new Date());
 document.getElementById('yrsWord').textContent = ['Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'][YEARS - 8] || YEARS;
 const PROFILE = {
-  stats: [ [YEARS + "+","years engineering"], ["2M+","daily transactions"], ["99.95%","production uptime"], ["50+","APIs delivered"] ],
+  stats: [ [YEARS + "+","years engineering"], ["29+","services & UIs migrated"], ["21","Spring Boot projects unified"], ["100K+","daily users served"] ],
   jobs: [
     { co:"Mastercard", where:"St. Louis, MO", role:"Senior Software Developer", when:"Dec 2023 – Present",
-      gist:"Own backend architecture for high-volume payment services on Java 21 and Spring Boot 3.x: API design, event streaming, performance and release engineering.",
+      gist:"Engineer on Mastercard’s issuer and acquirer insights products, delivering near-real-time authorization analytics, threshold alerts, fraud early-detection, and transaction-investigation tools to card issuers and acquirers worldwide.",
       top:[
-        "Architected RESTful APIs that process 2M+ daily payment transactions with sub-100ms response times and 99.95% uptime.",
-        "Designed a microservices platform behind Spring Cloud Gateway with rate limiting, Resilience4j circuit breakers and OAuth2/JWT, ending cascading failures across 15+ downstream services.",
-        "Led the Java 8 → 21 migration for 15+ applications using records, pattern matching and virtual threads: 30% more throughput, 25% less legacy code.",
+        "Led the Bitbucket → GitHub and on-prem Jenkins (Chef Habitat) → enterprise CI/CD platform migration for 29+ services, batch jobs, and UIs: inventoried technical assets, authored batch migration configs for 25+ repositories in 3 waves, and rebuilt pipelines while keeping existing deployments unaffected.",
+        "Consolidated data-warehouse schema handling across 21 Spring Boot projects behind a shared utility, removing hard-coded schema references and simplifying environment promotion; led the cutover to new data-warehouse service names and authored Oracle DDL for new tables.",
+        "Migrated a transaction-investigation backend from .NET Core to Spring Boot 4 / Java 21 (OpenAPI/Swagger, AOP logging) while keeping the Angular front end compatible.",
       ],
       more:[
-        "Built GraphQL APIs with Spring for GraphQL and DataLoader batching, improving mobile client performance 45%.",
-        "Implemented Kafka payment processing at 500K+ events/hour with exactly-once semantics, idempotent consumers and dead-letter recovery.",
-        "Engineered a Redis cache-aside layer with tiered TTLs that cut database load 60% and response times from 500ms to 80ms.",
-        "Automated Jenkins pipelines delivering 50+ zero-downtime releases a month, gated by unit, integration, SonarQube and OWASP scans.",
-        "Mentored 4 junior engineers through code review and pair programming.",
+        { label:"Platform Modernization & CI/CD", items:[
+          "Wrote a Python branch-hygiene tool that audited merged, stale, and empty branches across the product’s repositories and safely pruned them to meet migration limits.",
+          "Migrated acquirer APIs, UI, Apache web tier, and a shared common service from a legacy multi-tenant platform to dedicated product infrastructure across development, staging, pre-production, and production data centers (Chef nodes, Habitat packages, service configs), upgrading them to Java 17 along the way.",
+          "Upgraded services and batch jobs from Java 8 to Java 17 and Java 21, then packaged the process as a reusable GitHub Copilot migration skill contributed to an internal engineering skills repository.",
+          "Moved three React micro-frontends (acquirer dashboard, issuer authentication, issuer tokenization) to a “build once, deploy anywhere” model with runtime, environment-agnostic configuration injection.",
+          "Integrated an enterprise risk-and-compliance gate into issuer and acquirer Jenkins pipelines and fixed cross-repo build/test failures (H2 SQL compatibility, dependency conflicts) to restore green CI.",
+          "Designed zero-downtime deployments for batch services by cross-hosting issuer and acquirer batches on each other’s servers during rollouts.",
+          "Provisioned Pivotal Cloud Foundry orgs and spaces for issuer and acquirer batch workloads and deployed the team’s Python (pytest / Selenium) UI and batch test-automation suite to PCF through Jenkins.",
+          "Built internal developer tools: a local Jenkins build-trigger UI spanning three Jenkins controllers and a live migration-status dashboard tracking every service’s progress.",
+        ]},
+        { label:"Feature Development (Java / Spring Boot / Oracle)", items:[
+          "Delivered Free vs. Premium entitlements for acquirers across five services (user profile, common service, dataset, notification, and insights APIs), enforcing function-based access control on alert, threshold, and investigation endpoints.",
+          "Built issuer Custom Alerts APIs (alert management, alert-notes thresholds, and notification counts that include custom alerts) alongside threshold endpoints, “within”-operator alert sentences, default email-notification preferences (with data migration for existing users), universal filters, and Top-10 decline/approval reason-code datasets.",
+          "Owned acquirer premium-upgrade flows (member-level upgrade API, premium subscription records, standard-alert threshold restrictions) and coordinated versioned releases of the shared user-profile library and its dependent services.",
+          "Extended issuer dataset queries (Java 17) with responder, product-type, country, and BIN filters across throughput, approval, alert, and Top-5 acquirer aggregates, including cached query paths.",
+          "Implemented MDES tokenization observability logic for acquirer aggregate batches and detailed datasets.",
+          "Built WireMock-based API mocks (including a 38-endpoint payments-intelligence API) so UI and integration teams could develop before backends existed.",
+        ]},
+        { label:"Security, Reliability & Production Support", items:[
+          "Migrated issuer and acquirer APIs and batches to TLS 1.2/1.3 on new ports, converted JKS keystores to PKCS12, and sourced secrets from HashiCorp Vault.",
+          "Planned and executed production database credential rotation for 20+ services and batches: coordinated with operations, sequenced service shutdowns, updated Vault mappings, and redeployed through config pipelines across non-prod, pre-production, and production.",
+          "Remediated Checkmarx CxOne and GitHub Advanced Security (Dependabot) SAST/SCA findings across services and shared libraries, resolving the large majority of High/Critical dependency CVEs, fixing injection and sensitive-data logging issues, adding security headers, and introducing a local OSV-based SCA gate.",
+          "Hardened Linux infrastructure through Chef: automated monthly OS-patching schedules, rolled out EDR agents and SELinux across lower environments, and onboarded new servers for patching through production.",
+          "Rolled out an enterprise logging standard (MDC context, AOP logging) and log-retention/purge policies across ~25 services and batches; raised SonarQube new-code coverage to meet the 80% quality gate.",
+          "Served as Level-3 on-call support: fixed a production daylight-saving-time defect in a near-real-time aggregates batch, resolved alert-generation defects tied to member-identifier mapping and a UI deployment-permission incident, and wrote root-cause analyses.",
+        ]},
+        { label:"Legacy Migration, Developer Experience & AI Enablement", items:[
+          "Built a local integration harness: a one-command Docker Compose / dev-container environment that runs ~10 services across 11 repositories offline against a seeded local Oracle container, replacing manual multi-repo setup and VPN dependence; documented it on Confluence for team-wide use.",
+          "Wired an AI chatbot service and UI to Databricks with SAML authentication, and resolved CORS and port-mapping issues across the stack.",
+          "Built a payments-intelligence stakeholder demo platform (unified ops console, dual portals, OpenAPI contracts), distributed as a desktop app via Electron.",
+          "Authored AI agent skills, prompts, and context packs for the team, including spec-driven sprint planning artifacts and a GitHub Copilot CLI demo, and ran an AWS cloud-migration analysis spike.",
+        ]},
       ]},
     { co:"Visa", where:"Austin, TX", role:"Java Full Stack Software Developer", when:"Sep 2022 – Nov 2023",
       gist:"Modernized legacy payment applications into containerized Spring Boot services and hardened authentication for PCI-DSS compliance.",
@@ -435,18 +463,18 @@ const PROFILE = {
   ],
   skills: [
     // the garden: h = stem height 0-1, g = group
-    { n:"Java 8–21",     h:1.0,  g:"lang",  note:"Home language. Led a Java 8 → 21 migration across 15+ apps for a 30% throughput gain." },
+    { n:"Java 8–21",     h:1.0,  g:"lang",  note:"Home language. Upgraded services and batch jobs from Java 8 to 17 and 21 at Mastercard." },
     { n:"Spring Boot",   h:.97,  g:"lang",  note:"Spring Boot 3.x, Spring Cloud, Security, WebFlux and Data JPA in production since 2017." },
-    { n:"Microservices", h:.9,   g:"lang",  note:"Broke 8 J2EE monoliths into services and ran a 15+ service platform behind Spring Cloud Gateway." },
+    { n:"Microservices", h:.9,   g:"lang",  note:"Broke 8 J2EE monoliths into Spring Boot services at Visa, taking deployments from 4 hours to 15 minutes." },
     { n:"React",         h:.8,   g:"front", note:"React 18 with TypeScript and Redux; built a 50+ component Storybook library at State Street." },
     { n:"TypeScript",    h:.74,  g:"front", note:"Front ends, Astro sites and Supabase-backed apps like LeadTrade." },
-    { n:"GraphQL",       h:.66,  g:"lang",  note:"Spring for GraphQL with DataLoader batching; 45% faster mobile clients." },
-    { n:"Kafka",         h:.86,  g:"data",  note:"500K+ events an hour with exactly-once semantics and dead-letter recovery." },
-    { n:"Redis",         h:.72,  g:"data",  note:"Cache-aside with tiered TTLs: database load down 60%, responses from 500ms to 80ms." },
+    { n:"GraphQL",       h:.66,  g:"lang",  note:"Part of the API toolbox, alongside REST, gRPC and OpenAPI." },
+    { n:"Kafka",         h:.86,  g:"data",  note:"Event streaming, alongside RabbitMQ and JMS / IBM MQ messaging." },
+    { n:"Redis",         h:.72,  g:"data",  note:"Caching in front of relational and document databases." },
     { n:"PostgreSQL",    h:.76,  g:"data",  note:"Along with Oracle 19c, DB2, MongoDB and DynamoDB." },
-    { n:"AWS",           h:.84,  g:"cloud", note:"EC2, S3, Lambda, ECS and RDS; right-sizing cut infrastructure spend 35%." },
+    { n:"AWS",           h:.84,  g:"cloud", note:"EC2, S3, Lambda, ECS and RDS; ran a cloud-migration analysis at Mastercard." },
     { n:"Kubernetes",    h:.8,   g:"cloud", note:"Manifests, probes and autoscaling for 12+ microservices; Docker everywhere." },
-    { n:"Datadog",       h:.62,  g:"cloud", note:"Datadog and Splunk observability helped cut production incidents 40%." },
+    { n:"Datadog",       h:.62,  g:"cloud", note:"Observability with Datadog and Splunk, plus Level-3 on-call support at Mastercard." },
   ],
   groups: { lang:["Java & backend","#C8374F"], front:["Front end","#E9B44C"], data:["Data & messaging","#2F7F86"], cloud:["Cloud & operations","#7B6BB0"] },
   toolshed: [
@@ -500,7 +528,11 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ---------- render content ---------- */
 $('#stats').innerHTML = PROFILE.stats.map(([n,l])=>`<div><dt>${n}</dt><dd>${l}</dd></div>`).join('');
-$('#timeline').innerHTML = PROFILE.jobs.map(j=>`<li class="job"><div class="top"><h3>${j.co}</h3><span class="when">${j.when} · ${j.where}</span></div><p class="role">${j.role}</p><p class="gist">${j.gist}</p><ul>${j.top.map(x=>`<li>${x}</li>`).join('')}</ul>${j.more.length?`<details><summary>${j.more.length} more highlights</summary><ul>${j.more.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}</li>`).join('');
+// `more` is a flat list of highlights, or titled groups of them
+const bulletList = xs => `<ul>${xs.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const moreCount = j => j.more.reduce((n,m)=>n+(m.items?m.items.length:1),0);
+const moreHTML = j => j.more[0].items ? j.more.map(g=>`<h4>${g.label}</h4>${bulletList(g.items)}`).join('') : bulletList(j.more);
+$('#timeline').innerHTML = PROFILE.jobs.map(j=>`<li class="job"><div class="top"><h3>${j.co}</h3><span class="when">${j.when} · ${j.where}</span></div><p class="role">${j.role}</p><p class="gist">${j.gist}</p>${bulletList(j.top)}${j.more.length?`<details><summary>${moreCount(j)} more highlights</summary>${moreHTML(j)}</details>`:''}</li>`).join('');
 $('#toolshed').innerHTML = PROFILE.toolshed.map(([h,t])=>`<div><h4>${h}</h4><p>${t}</p></div>`).join('');
 $('#creds').innerHTML = PROFILE.creds.map(([h,t])=>`<div><h4>${h}</h4><p>${t}</p></div>`).join('');
 $('#openTo').textContent = PROFILE.openTo;
