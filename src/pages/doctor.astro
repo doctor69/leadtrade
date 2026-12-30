@@ -18,7 +18,6 @@ import {
   domains,
   education,
   experience,
-  bulletGroups,
   metrics,
   profile,
   projects,
@@ -85,7 +84,7 @@ const jsonLd = {
       '@type': 'Occupation',
       name: job.title,
       occupationalCategory: '15-1252.00 Software Developers',
-      description: `${toPlainText(job.scope)} ${bulletGroups(job).flatMap((group) => group.bullets).map(toPlainText).join(' ')}`,
+      description: `${toPlainText(job.scope)} ${job.bullets.map(toPlainText).join(' ')}`,
       occupationLocation: { '@type': 'Place', name: job.location },
       hiringOrganization: { '@type': 'Organization', name: job.company },
       startDate: job.startDate,
@@ -791,7 +790,6 @@ const jsonLd = {
                 margin-bottom: 7px;
             }
 
-            .job-group { margin: 14px 0 6px; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
             .job-bullets, .project-bullets { list-style: none; }
             .job-bullets li, .project-bullets li {
                 position: relative;
@@ -1036,7 +1034,6 @@ const jsonLd = {
                 .summary-list li { font-size: 8.4pt; }
                 .job-bullets li, .project-bullets li { font-size: 8.2pt; }
                 .job-scope { font-size: 8.3pt; }
-                .job-group { font-size: 8.4pt; margin: 6px 0 2px; }
                 .achievement-item { font-size: 8.1pt; }
                 .competency { font-size: 8pt; }
                 .print-skill-line strong { color: var(--ink); }
@@ -1078,7 +1075,7 @@ const jsonLd = {
                 .project-card, .achievement-item, .edu-item, .cert-item,
                 .print-skill-line { break-inside: avoid; }
                 .section-title, .sidebar-title, .job-top, .job-sub,
-                .job-scope, .job-group, .project-header, .skill-group-label { break-after: avoid; }
+                .job-scope, .project-header, .skill-group-label { break-after: avoid; }
                 .main-section, .sidebar-section { break-inside: auto; }
 
                 /* Vertical rhythm, tightened for paper: the same content at screen
@@ -1271,14 +1268,9 @@ const jsonLd = {
                                     </span>
                                 </div>
                                 <p class="job-scope">{job.scope}</p>
-                                {bulletGroups(job).map((group) => (
-                                    <>
-                                        {group.label && <h4 class="job-group">{group.label}</h4>}
-                                        <ul class="job-bullets">
-                                            {group.bullets.map((bullet) => <li set:html={bullet} />)}
-                                        </ul>
-                                    </>
-                                ))}
+                                <ul class="job-bullets">
+                                    {job.bullets.map((bullet) => <li set:html={bullet} />)}
+                                </ul>
                             </div>
                         ))}
                     </section>

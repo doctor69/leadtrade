@@ -23,12 +23,6 @@ export interface SkillGroup {
   items: string[];
 }
 
-/** A titled run of bullets, for roles with enough detail to need sub-headings. */
-export interface BulletGroup {
-  label: string;
-  bullets: string[];
-}
-
 export interface Experience {
   company: string;
   title: string;
@@ -40,9 +34,7 @@ export interface Experience {
   endDate: string | null;
   /** One-line scope statement — gives an AI reader the context before the bullets. */
   scope: string;
-  /** Use either a flat list or titled groups. */
-  bullets?: string[];
-  groups?: BulletGroup[];
+  bullets: string[];
 }
 
 export interface Project {
@@ -252,55 +244,15 @@ export const experience: Experience[] = [
     endDate: null,
     scope:
       'Engineer on Mastercard’s issuer and acquirer insights products, delivering near-real-time authorization analytics, threshold alerts, fraud early-detection, and transaction-investigation tools to card issuers and acquirers worldwide.',
-    groups: [
-      {
-        label: 'Platform Modernization & CI/CD',
-        bullets: [
-          'Led the <strong>Bitbucket → GitHub and on-prem Jenkins (Chef Habitat) → enterprise CI/CD platform migration</strong> for <strong>29+ services, batch jobs, and UIs</strong>: inventoried technical assets, authored batch migration configs for 25+ repositories in 3 waves, and rebuilt pipelines while keeping existing deployments unaffected.',
-          'Wrote a <strong>Python branch-hygiene tool</strong> that audited merged, stale, and empty branches across the product’s repositories and safely pruned them to meet migration limits.',
-          'Migrated acquirer APIs, UI, Apache web tier, and a shared common service from a legacy multi-tenant platform to <strong>dedicated product infrastructure</strong> across development, staging, pre-production, and production data centers (Chef nodes, Habitat packages, service configs), upgrading them to Java 17 along the way.',
-          'Upgraded services and batch jobs from <strong>Java 8 to Java 17 and Java 21</strong>, then packaged the process as a reusable GitHub Copilot migration skill contributed to an internal engineering skills repository.',
-          'Moved three <strong>React micro-frontends</strong> (acquirer dashboard, issuer authentication, issuer tokenization) to a “build once, deploy anywhere” model with runtime, environment-agnostic configuration injection.',
-          'Integrated an <strong>enterprise risk-and-compliance gate</strong> into issuer and acquirer Jenkins pipelines and fixed cross-repo build/test failures (H2 SQL compatibility, dependency conflicts) to restore green CI.',
-          'Designed <strong>zero-downtime deployments</strong> for batch services by cross-hosting issuer and acquirer batches on each other’s servers during rollouts.',
-          'Provisioned <strong>Pivotal Cloud Foundry</strong> orgs and spaces for issuer and acquirer batch workloads and deployed the team’s Python (pytest / Selenium) UI and batch test-automation suite to PCF through Jenkins.',
-          'Built <strong>internal developer tools</strong>: a local Jenkins build-trigger UI spanning three Jenkins controllers and a live migration-status dashboard tracking every service’s progress.',
-        ],
-      },
-      {
-        label: 'Feature Development (Java / Spring Boot / Oracle)',
-        bullets: [
-          'Delivered <strong>Free vs. Premium entitlements</strong> for acquirers across five services (user profile, common service, dataset, notification, and insights APIs), enforcing function-based access control on alert, threshold, and investigation endpoints.',
-          'Built issuer <strong>Custom Alerts APIs</strong> (alert management, alert-notes thresholds, and notification counts that include custom alerts) alongside threshold endpoints, “within”-operator alert sentences, default email-notification preferences (with data migration for existing users), universal filters, and Top-10 decline/approval reason-code datasets.',
-          'Owned acquirer <strong>premium-upgrade flows</strong> (member-level upgrade API, premium subscription records, standard-alert threshold restrictions) and coordinated versioned releases of the shared user-profile library and its dependent services.',
-          'Extended <strong>issuer dataset queries</strong> (Java 17) with responder, product-type, country, and BIN filters across throughput, approval, alert, and Top-5 acquirer aggregates, including cached query paths.',
-          'Consolidated <strong>data-warehouse schema handling across 21 Spring Boot projects</strong> behind a shared utility, removing hard-coded schema references and simplifying environment promotion; led the cutover to new data-warehouse service names and authored Oracle DDL for new tables.',
-          'Implemented <strong>MDES tokenization observability</strong> logic for acquirer aggregate batches and detailed datasets.',
-          'Built <strong>WireMock-based API mocks</strong> (including a 38-endpoint payments-intelligence API) so UI and integration teams could develop before backends existed.',
-          'Used <strong>Redis</strong> in one of the insights applications.',
-        ],
-      },
-      {
-        label: 'Security, Reliability & Production Support',
-        bullets: [
-          'Migrated issuer and acquirer APIs and batches to <strong>TLS 1.2/1.3</strong> on new ports, converted JKS keystores to PKCS12, and sourced secrets from HashiCorp Vault.',
-          'Planned and executed <strong>production database credential rotation for 20+ services and batches</strong>: coordinated with operations, sequenced service shutdowns, updated Vault mappings, and redeployed through config pipelines across non-prod, pre-production, and production.',
-          'Remediated <strong>Checkmarx CxOne and GitHub Advanced Security (Dependabot)</strong> SAST/SCA findings across services and shared libraries, resolving the <strong>large majority of High/Critical dependency CVEs</strong>, fixing injection and sensitive-data logging issues, adding security headers, and introducing a local OSV-based SCA gate.',
-          'Hardened <strong>Linux infrastructure through Chef</strong>: automated monthly OS-patching schedules, rolled out EDR agents and SELinux across lower environments, and onboarded new servers for patching through production.',
-          'Rolled out an <strong>enterprise logging standard</strong> (MDC context, AOP logging) and log-retention/purge policies across ~25 services and batches; raised SonarQube new-code coverage to meet the <strong>80% quality gate</strong>.',
-          'Served as <strong>Level-3 on-call support</strong>: fixed a production daylight-saving-time defect in a near-real-time aggregates batch, resolved alert-generation defects tied to member-identifier mapping and a UI deployment-permission incident, and wrote root-cause analyses.',
-        ],
-      },
-      {
-        label: 'Legacy Migration, Developer Experience & AI Enablement',
-        bullets: [
-          'Migrated a <strong>transaction-investigation backend from .NET Core to Spring Boot 4 / Java 21</strong> (OpenAPI/Swagger, AOP logging) while keeping the Angular front end compatible.',
-          'Built a <strong>local integration harness</strong>: a one-command Docker Compose / dev-container environment that runs ~10 services across 11 repositories offline against a seeded local Oracle container, replacing manual multi-repo setup and VPN dependence; documented it on Confluence for team-wide use.',
-          'Wired an <strong>AI chatbot</strong> service and UI to Databricks with SAML authentication, and resolved CORS and port-mapping issues across the stack.',
-          'Built a <strong>payments-intelligence stakeholder demo platform</strong> (unified ops console, dual portals, OpenAPI contracts), distributed as a desktop app via Electron.',
-          'Authored <strong>AI agent skills, prompts, and context packs</strong> for the team, including spec-driven sprint planning artifacts and a GitHub Copilot CLI demo, and ran an AWS cloud-migration analysis spike.',
-        ],
-      },
+    bullets: [
+      'Led the <strong>Bitbucket → GitHub and on-prem Jenkins → enterprise CI/CD platform migration</strong> for <strong>29+ services, batch jobs, and UIs</strong>, rebuilding pipelines while keeping existing deployments unaffected.',
+      'Upgraded services and batch jobs from <strong>Java 8 to Java 17 and Java 21</strong>, then packaged the process as a reusable GitHub Copilot migration skill.',
+      'Delivered <strong>Free vs. Premium entitlements</strong> for acquirers across five services and built issuer <strong>Custom Alerts APIs</strong> with threshold endpoints and default email-notification preferences.',
+      'Consolidated <strong>data-warehouse schema handling across 21 Spring Boot projects</strong> behind a shared utility, removing hard-coded schema references and simplifying environment promotion.',
+      'Migrated a <strong>transaction-investigation backend from .NET Core to Spring Boot 4 / Java 21</strong> while keeping the Angular front end compatible.',
+      'Remediated <strong>Checkmarx CxOne and GitHub Advanced Security</strong> findings, resolving the large majority of High/Critical dependency CVEs, and raised SonarQube new-code coverage to meet the <strong>80% quality gate</strong>.',
+      'Built a <strong>one-command Docker Compose / dev-container environment</strong> that runs ~10 services across 11 repositories offline, replacing manual multi-repo setup and VPN dependence.',
+      'Used <strong>Redis</strong> in one of the insights applications.',
     ],
   },
   {
@@ -416,11 +368,6 @@ export const certifications: Certification[] = [
     issuer: 'Federal Aviation Administration',
   },
 ];
-
-/** A role's bullets as titled groups; a flat list becomes one group with no label. */
-export function bulletGroups(job: Experience): BulletGroup[] {
-  return job.groups ?? [{ label: '', bullets: job.bullets ?? [] }];
-}
 
 /** Strips the inline <strong>/<code> markup used by the HTML renderer. */
 export function toPlainText(html: string): string {
